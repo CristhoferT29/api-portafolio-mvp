@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { login } from '../controllers/auth.controller.js';
+import { validateUserLoginInfo } from '../middlewares/users.middleware.js';
 
 
 export const authRouter = Router();
@@ -65,4 +66,4 @@ export const authRouter = Router();
  *       401:
  *         description: Credenciales inválidas.
  */
-authRouter.post("/login", login);
+authRouter.post("/login", validateUserLoginInfo, login);
